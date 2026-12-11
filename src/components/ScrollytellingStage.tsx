@@ -288,7 +288,7 @@ export const ScrollytellingStage: React.FC<ScrollytellingStageProps> = ({
       const current = smoothProgressRef.current;
       const delta = target - current;
 
-      const next = Math.abs(delta) < 0.00025 ? target : current + delta * 0.14;
+      const next = Math.abs(delta) < 0.00025 ? target : current + delta * 0.08;
       smoothProgressRef.current = next;
 
       const frameFloat = scrollProgressToFrameIndex(next);
@@ -344,7 +344,7 @@ export const ScrollytellingStage: React.FC<ScrollytellingStageProps> = ({
     <section
       id="overview"
       ref={containerRef}
-      className="relative h-[620vh] w-full bg-[#050505]"
+      className="relative h-[850vh] w-full bg-[#050505]"
       aria-label="Sony WH-1000XM6 Interactive Disassembly"
     >
       <div className="sticky top-0 h-screen w-full overflow-hidden bg-[#050505]">
