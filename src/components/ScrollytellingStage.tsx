@@ -58,9 +58,9 @@ function getCameraPose(progress: number, isDesktop: boolean) {
   // 0.65-0.85: Section 03 unchanged (+0.15, scale 0.86)
   // 0.85-1.00: Final CTA centered, shifted ~6% further upward (-0.145) & slightly smaller (0.73)
   const offsetXRatio = (wCh2 * 0.21 + wCh3 * -0.22 + wCh4 * 0.15) / Math.max(1, totalW);
-  const offsetYRatio = (wHero * 0.055 + wLock * -0.145) / Math.max(1, totalW);
+  const offsetYRatio = (wHero * 0.054 + wLock * -0.145) / Math.max(1, totalW);
   const rawScale =
-   (0.86 * wHero + 0.74 * wCh2 + 0.74 * wCh3 + 0.86 * wCh4 + 0.73 * wLock) / totalW;
+   (0.80s * wHero + 0.74 * wCh2 + 0.74 * wCh3 + 0.86 * wCh4 + 0.73 * wLock) / totalW;
   const clampedScale = Math.max(0.7, Math.min(0.88, rawScale));
 
   return { offsetXRatio, offsetYRatio, scale: clampedScale };
@@ -382,7 +382,7 @@ export const ScrollytellingStage: React.FC<ScrollytellingStageProps> = ({
             transform: `translate3d(0, ${(1 - heroOp) * -22}px, 0)`,
             pointerEvents: heroOp > 0.2 ? 'auto' : 'none',
           }}
-          className="absolute inset-0 flex flex-col items-center justify-between px-6 pt-14 pb-8 text-center will-change-transform sm:pt-24 sm:pb-10"
+          className="absolute inset-0 flex flex-col items-center justify-between px-6 pt-8 pb-8 text-center will-change-transform sm:pt-16 sm:pb-10"
         >
           <div className="flex flex-col items-center">
             <h1 className="text-4xl font-semibold tracking-[-0.04em] text-white/95 sm:text-5xl lg:text-[4rem] lg:leading-[1.03]">
