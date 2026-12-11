@@ -35,12 +35,11 @@ function smoothstep(edge0: number, edge1: number, x: number): number {
  * so each editorial text block sits in clean dark space without colliding with the headphones.
  */
 function getCameraPose(progress: number, isDesktop: boolean) {
-  const wHero = 1 - smoothstep(0.09, 0.19, progress);
-  const wCh2 = smoothstep(0.11, 0.2, progress) * (1 - smoothstep(0.35, 0.43, progress));
-  const wCh3 = smoothstep(0.36, 0.45, progress) * (1 - smoothstep(0.6, 0.69, progress));
-  const wCh4 = smoothstep(0.62, 0.72, progress) * (1 - smoothstep(0.81, 0.9, progress));
-  const wLock = smoothstep(0.83, 0.93, progress);
-
+ const wHero = 1 - smoothstep(0.07, 0.15, progress);
+const wCh2 = smoothstep(0.09, 0.16, progress) * (1 - smoothstep(0.31, 0.37, progress));
+const wCh3 = smoothstep(0.32, 0.39, progress) * (1 - smoothstep(0.51, 0.57, progress));
+const wCh4 = smoothstep(0.52, 0.59, progress) * (1 - smoothstep(0.65, 0.72, progress));
+const wLock = smoothstep(0.7, 0.86, progress);
   const totalW = wHero + wCh2 + wCh3 + wCh4 + wLock || 1;
 
   if (!isDesktop) {

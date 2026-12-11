@@ -21,26 +21,26 @@ export const FRAME_URLS: string[] = Array.from({ length: TOTAL_FRAMES }, (_, i) 
 export function scrollProgressToFrameIndex(progress: number): number {
   const p = Math.max(0, Math.min(1, progress));
 
-  if (p <= 0.15) {
-    const t = p / 0.15;
-    return t * 29;
+  if (p <= 0.12) {
+    const t = p / 0.12;
+    return t * 24;
   }
-  if (p <= 0.4) {
-    const t = (p - 0.15) / 0.25;
-    return 29 + t * (67 - 29);
+  if (p <= 0.34) {
+    const t = (p - 0.12) / 0.22;
+    return 24 + t * (62 - 24);
   }
-  if (p <= 0.65) {
-    const t = (p - 0.4) / 0.25;
-    return 67 + t * (103 - 67);
+  if (p <= 0.54) {
+    const t = (p - 0.34) / 0.2;
+    return 62 + t * (96 - 62);
   }
-  if (p <= 0.85) {
-    const t = (p - 0.65) / 0.2;
-    return 103 + t * (119 - 103);
+  if (p <= 0.68) {
+    const t = (p - 0.54) / 0.14;
+    return 96 + t * (119 - 96);
   }
 
-  // 0.85 -> 1.00: smooth cubic ease-in-out reassembly back to frame 0 (hero lock-in)
-  const raw = (p - 0.85) / 0.15;
-  const eased = raw < 0.5 ? 4 * raw * raw * raw : 1 - Math.pow(-2 * raw + 2, 3) / 2;
+  // 0.68 -> 1.00: slow, steady reassembly back to frame 0
+  const raw = (p - 0.68) / 0.32;
+  const eased = raw * raw * (3 - 2 * raw);
   return 119 * (1 - eased);
 }
 
