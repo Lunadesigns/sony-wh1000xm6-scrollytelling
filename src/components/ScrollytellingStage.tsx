@@ -331,12 +331,11 @@ export const ScrollytellingStage: React.FC<ScrollytellingStageProps> = ({
     });
   };
 
-  const heroOp = progress < 0.11 ? 1 : Math.max(0, 1 - (progress - 0.11) / 0.05);
-  const ch2Op = chapterOpacity(progress, 0.15, 0.21, 0.35, 0.4);
-  const ch3Op = chapterOpacity(progress, 0.4, 0.46, 0.6, 0.65);
-  const ch4Op = chapterOpacity(progress, 0.65, 0.71, 0.8, 0.85);
-  const ch5Op = progress < 0.87 ? 0 : Math.min(1, (progress - 0.87) / 0.07);
-
+  const heroOp = progress < 0.09 ? 1 : Math.max(0, 1 - (progress - 0.09) / 0.05);
+const ch2Op = chapterOpacity(progress, 0.14, 0.19, 0.3, 0.34);
+const ch3Op = chapterOpacity(progress, 0.36, 0.41, 0.5, 0.54);
+const ch4Op = chapterOpacity(progress, 0.56, 0.6, 0.64, 0.68);
+const ch5Op = progress < 0.9 ? 0 : Math.min(1, (progress - 0.9) / 0.07);
   const internalRevealIntensity = chapterOpacity(progress, 0.2, 0.45, 0.78, 0.92);
 
   return (
